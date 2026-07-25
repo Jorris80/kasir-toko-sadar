@@ -1,5 +1,5 @@
 /* Service Worker — Kasir Toko (hanya untuk hosting statis spt GitHub Pages) */
-const CACHE = 'kasir-toko-v2';
+const CACHE = 'kasir-toko-v3';
 const SHELL = [
   './',
   './index.html',

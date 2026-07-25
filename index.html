@@ -25,8 +25,11 @@
       --radius:16px; --shadow:0 1px 2px rgba(16,34,29,.04),0 8px 24px rgba(16,34,29,.06);
       --nav-h:66px;
     }
-    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px))}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
+    html{overflow-x:hidden}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));overflow-x:hidden;max-width:100vw}
+    img{max-width:100%}
+    input,select,textarea,button{max-width:100%}
     .num{font-variant-numeric:tabular-nums}
     .hidden{display:none!important}
 
@@ -69,11 +72,11 @@
     .btn-primary:hover{filter:brightness(1.08)}
     .btn-scan{background:var(--blue);color:#fff;padding:13px 15px;font-size:14px}
     .btn-amber{background:var(--amber);color:#fff;padding:13px 16px;font-size:14px}
-    .search-box{position:relative;flex:1;min-width:150px}
+    .search-box{position:relative;flex:1 1 140px;min-width:0}
     .search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.45}
     .search-box input{width:100%;padding:13px 13px 13px 40px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
     .search-box input:focus{outline:none;border-color:var(--primary)}
-    .row-actions{display:flex;gap:8px;margin-bottom:11px}
+    .row-actions{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}
     .chips{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
     .chips::-webkit-scrollbar{display:none}
     .chip{padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0}
@@ -89,7 +92,7 @@
     @keyframes spin{to{transform:rotate(360deg)}}
 
     /* ===== Stat cards ===== */
-    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:13px}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin-bottom:13px}
     .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
     .stat .label{font-size:11px;color:var(--ink-soft);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
     .stat .val{font-size:19px;font-weight:800;margin-top:3px;letter-spacing:-.4px}
@@ -98,7 +101,7 @@
     .stat.red .val{color:var(--danger)} .stat.blue .val{color:var(--blue)}
 
     /* ===== Kasir: produk ===== */
-    .pos-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+    .pos-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
     .pos-item{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;box-shadow:var(--shadow);text-align:left;font-family:inherit;transition:border-color .12s,transform .1s}
     .pos-item:active{transform:scale(.97)}
     .pos-item.disabled{opacity:.45;pointer-events:none}
@@ -218,8 +221,9 @@
     .hp-right .dari{font-size:11px;color:var(--ink-soft);font-weight:600}
     .hp-progress{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
     .hp-progress i{display:block;height:100%;background:var(--primary);border-radius:99px}
-    .hp-acts{display:flex;gap:6px}
-    .hp-acts button{flex:1;padding:10px 6px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+    .hp-acts{display:flex;gap:6px;flex-wrap:wrap}
+    .hp-acts button{flex:1 1 88px;min-width:88px;padding:10px 6px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+    .hp-acts .a-edit{color:var(--blue)}
     .hp-acts .a-pay{color:var(--primary)} .hp-acts .a-wa{color:#1da851} .hp-acts .a-del{color:var(--danger)}
     .status-pill{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:7px;margin-left:6px;vertical-align:middle}
     .status-pill.belum{background:var(--danger-soft);color:var(--danger)}
@@ -250,8 +254,8 @@
     .trx-right{text-align:right;white-space:nowrap}
     .trx-right .tt{font-weight:800;font-size:14px}
     .trx-right .tl{font-size:11.5px;color:var(--amber);font-weight:700}
-    .trx-acts{display:flex;gap:6px}
-    .trx-acts button{flex:1;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+    .trx-acts{display:flex;gap:6px;flex-wrap:wrap}
+    .trx-acts button{flex:1 1 92px;min-width:92px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
     .trx-acts .a-del{color:var(--danger)}
     .bon-pill{display:inline-block;background:var(--amber-soft);color:#8a5d12;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:5px;vertical-align:middle}
     .out-row{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -449,6 +453,10 @@
           <div class="cust-fields">
             <input type="text" id="pelanggan" placeholder="Nama pelanggan (wajib utk Bon)">
             <input type="tel" id="noHp" placeholder="No. WhatsApp (cth: 08123…)">
+            <div class="with-btn">
+              <input type="text" id="ketTrx" placeholder="Keterangan (cth: pesanan hajatan)">
+              <button type="button" class="btn btn-mic" onclick="voiceTo('ketTrx',false,this)">🎤</button>
+            </div>
           </div>
           <button class="btn-bayar" id="btnBayar" onclick="bayar()" disabled>Bayar</button>
         </div>
@@ -573,16 +581,23 @@
   <!-- ===== Modal Hutang/Piutang baru ===== -->
   <div class="overlay" id="hpOverlay">
     <div class="modal">
-      <div class="modal-head"><h2>Catat Hutang / Piutang</h2><button class="x" onclick="tutupFormHp()">✕</button></div>
+      <div class="modal-head"><h2 id="hpModalTitle">Catat Hutang / Piutang</h2><button class="x" onclick="tutupFormHp()">✕</button></div>
       <div class="form">
+        <input type="hidden" id="hp_id">
         <div class="tipe-toggle">
           <button id="tpPiutang" class="on-piutang" onclick="setTipeHp('piutang')">📥 Piutang</button>
           <button id="tpHutang" onclick="setTipeHp('hutang')">📤 Hutang</button>
         </div>
         <div class="tipe-hint" id="tipeHint">Piutang = orang lain berhutang ke toko (kita menagih)</div>
-        <div class="field"><label>Nama <span id="hpNamaLabel">Pelanggan</span></label><input type="text" id="hp_nama" placeholder="cth: Bu Siti"></div>
+        <div class="field"><label>Nama <span id="hpNamaLabel">Pelanggan</span></label>
+          <div class="with-btn"><input type="text" id="hp_nama" placeholder="cth: Bu Siti">
+          <button type="button" class="btn btn-mic" onclick="voiceTo('hp_nama',false,this)">🎤</button></div>
+        </div>
         <div class="field"><label>No. WhatsApp</label><input type="tel" id="hp_noHp" placeholder="08… (untuk menagih via WA)"></div>
-        <div class="field"><label>Jumlah (Rp)</label><input type="number" id="hp_jumlah" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label>Jumlah (Rp)</label>
+          <div class="with-btn"><input type="number" id="hp_jumlah" inputmode="numeric" placeholder="0">
+          <button type="button" class="btn btn-mic" onclick="voiceTo('hp_jumlah',true,this)">🎤</button></div>
+        </div>
         <div class="field"><label>Keterangan</label><input type="text" id="hp_ket" placeholder="cth: Belanja sembako"></div>
         <div class="two">
           <div class="field"><label>Tanggal Mulai</label><input type="date" id="hp_mulai"></div>
@@ -604,6 +619,13 @@
         <div class="quick-cash"><button onclick="payLunas()">Lunasi Semua</button></div>
         <div class="field"><label>Tanggal Bayar</label><input type="date" id="pay_tgl"></div>
         <div class="field"><label>Catatan (opsional)</label><input type="text" id="pay_ket" placeholder="cth: transfer BCA"></div>
+        <div class="field"><label>Bukti Pembayaran (boleh lebih dari satu)</label>
+          <div class="upload-btns">
+            <label class="up-btn">📷 Kamera<input type="file" accept="image/*" capture="environment" onchange="pilihBuktiPay(event)"></label>
+            <label class="up-btn">📎 File / Galeri<input type="file" accept="image/*,application/pdf" multiple onchange="pilihBuktiPay(event)"></label>
+          </div>
+          <div class="bukti-grid" id="payBuktiGrid"></div>
+        </div>
         <button class="btn-save" id="btnPay" onclick="prosesBayarHp()">💾 Simpan Pembayaran</button>
       </div>
     </div>
@@ -651,6 +673,7 @@
           <div class="field"><label>Pelanggan</label><input type="text" id="etPelanggan"></div>
           <div class="field"><label>No. WA</label><input type="tel" id="etNoHp"></div>
         </div>
+        <div class="field"><label>Keterangan</label><input type="text" id="etKet" placeholder="Opsional"></div>
         <button class="btn-save" id="btnEditTrx" onclick="simpanEditTrx()">💾 Simpan Perubahan</button>
       </div>
     </div>
@@ -842,7 +865,8 @@
           setB(b);setL(l);return {barang:shpB(b),laporan:shpL(l)};
         },
         saveHutang:function(a){var h=getH()||{list:[]};var j=Number(a.jumlah)||0;var d=a.tglMulai?pd(a.tglMulai):new Date();h.list.unshift({id:'HP'+Date.now(),tipe:a.tipe==='hutang'?'hutang':'piutang',nama:a.nama,noHp:a.noHp||'',ket:a.ket||'',jumlah:j,terbayar:0,sisa:j,status:'belum',ts:d.getTime(),tgl:fdd(d),tglLunas:'',jatuhTempo:a.jatuhTempo||'',riwayat:[]});setH(h);return shpH(h);},
-        bayarHutang:function(a){var h=need(getH());for(var i=0;i<h.list.length;i++)if(h.list[i].id===a.id){var x=h.list[i],bay=Number(a.jumlah)||0,d=a.tanggal?pd(a.tanggal):new Date();x.terbayar+=bay;x.sisa=x.jumlah-x.terbayar;var lunas=x.sisa<=0;x.status=lunas?'lunas':'belum';x.tglLunas=lunas?fdd(d):'';x.riwayat=x.riwayat||[];x.riwayat.push({tgl:fdt(d),jumlah:bay,ket:a.ket||''});break;}setH(h);return shpH(h);},
+        bayarHutang:function(a){var h=need(getH());for(var i=0;i<h.list.length;i++)if(h.list[i].id===a.id){var x=h.list[i],bay=Number(a.jumlah)||0,d=a.tanggal?pd(a.tanggal):new Date();x.terbayar+=bay;x.sisa=x.jumlah-x.terbayar;var lunas=x.sisa<=0;x.status=lunas?'lunas':'belum';x.tglLunas=lunas?fdd(d):'';x.riwayat=x.riwayat||[];x.riwayat.push({tgl:fdt(d),jumlah:bay,ket:a.ket||'',bukti:(a.files||[]).map(function(f){var im=(f.mime||'').indexOf('image/')===0;return {name:f.name,img:im,thumb:im?('data:'+f.mime+';base64,'+f.base64):'',url:'#'};})});break;}setH(h);return shpH(h);},
+        editHutang:function(a){var h=need(getH());for(var i=0;i<h.list.length;i++)if(h.list[i].id===a.id){var x=h.list[i];var j=Number(a.jumlah)||0;if(j<x.terbayar)throw new Error('Jumlah tidak boleh kurang dari yang sudah terbayar.');x.tipe=a.tipe==='hutang'?'hutang':'piutang';x.nama=a.nama;x.noHp=a.noHp||'';x.ket=a.ket||'';x.jumlah=j;x.sisa=j-x.terbayar;x.status=x.sisa<=0?'lunas':'belum';if(x.status==='belum')x.tglLunas='';if(a.tglMulai){var d=pd(a.tglMulai);x.ts=d.getTime();x.tgl=fdd(d);}x.jatuhTempo=a.jatuhTempo||'';break;}setH(h);return shpH(h);},
         deleteHutang:function(id){var h=need(getH());h.list=h.list.filter(function(x){return x.id!==id;});setH(h);return shpH(h);},
         savePengeluaran:function(a){var l=getL()||{transaksi:[],pengeluaran:[]};var d=a.tanggal?pd(a.tanggal):new Date();var bukti=(a.files||[]).map(function(f){var img=(f.mime||'').indexOf('image/')===0;return {name:f.name,img:img,thumb:img?('data:'+f.mime+';base64,'+f.base64):'',url:'#'};});l.pengeluaran.unshift({id:'OUT'+Date.now(),ts:d.getTime(),tgl:fdd(d),hari:fhari(d),ket:a.ket,kategori:a.kategori||'Lainnya',jumlah:Number(a.jumlah)||0,bukti:bukti});setL(l);return shpL(l);},
         deletePengeluaran:function(id){var l=need(getL());l.pengeluaran=l.pengeluaran.filter(function(x){return x.id!==id;});setL(l);return shpL(l);},
@@ -944,7 +968,7 @@
     var DATA={items:[],categories:[],namaToko:'',alamatToko:'',stokMenipis:5};
     var LAPORAN={transaksi:[],pengeluaran:[]};
     var HUTANG={list:[]};
-    var CART={}, lastReceipt=null, fotoBaru=null, outFiles=[];
+    var CART={}, lastReceipt=null, fotoBaru=null, outFiles=[], payFiles=[];
     var FILTER_KAT='semua', POS_KAT='semua', HP_FILTER='semua', PERIODE='hari';
     var METODE='tunai', TIPE_HP='piutang';
     var SCAN_TARGET='form', qrScanner=null, lapChart=null;
@@ -1309,6 +1333,7 @@
         diskon:{tipe:document.getElementById('diskonTipe').value,nilai:Number(document.getElementById('diskonNilai').value)||0},
         bayar:bay,metode:METODE,
         pelanggan:pelanggan,noHp:document.getElementById('noHp').value.trim(),
+        keterangan:document.getElementById('ketTrx').value.trim(),
         jatuhTempo:METODE==='bon'?document.getElementById('jatuhTempo').value:''
       };
       Server
@@ -1335,7 +1360,8 @@
         +'<div class="s-meta"><div><span>No</span><span>'+esc(r.id)+'</span></div>'
         +'<div><span>Tanggal</span><span>'+esc(r.tanggal)+'</span></div>'
         +(r.pelanggan?'<div><span>Pelanggan</span><span>'+esc(r.pelanggan)+'</span></div>':'')
-        +'<div><span>Metode</span><span>'+(r.metode==='bon'?'BON':'TUNAI')+'</span></div></div>'
+        +'<div><span>Metode</span><span>'+(r.metode==='bon'?'BON':'TUNAI')+'</span></div>'
+        +(r.keterangan?'<div><span>Ket</span><span>'+esc(r.keterangan)+'</span></div>':'')+'</div>'
         +'<table>'+rows+'</table>'
         +'<div class="s-sum"><div class="line"><span>Subtotal</span><span class="num">'+rupiah(r.subtotal)+'</span></div>'
         +(r.diskon>0?'<div class="line"><span>Diskon</span><span class="num">-'+rupiah(r.diskon)+'</span></div>':'')
@@ -1353,7 +1379,7 @@
     function tutupStruk(){document.getElementById('receiptOverlay').classList.remove('show');}
     function transaksiBaru(){
       tutupStruk();
-      ['bayar','dpBon','diskonNilai','pelanggan','noHp','jatuhTempo'].forEach(function(id){document.getElementById(id).value='';});
+      ['bayar','dpBon','diskonNilai','pelanggan','noHp','jatuhTempo','ketTrx'].forEach(function(id){document.getElementById(id).value='';});
       hitungCart();
     }
     function kirimWA(){
@@ -1364,6 +1390,7 @@
       L.push('--------------------------------');
       L.push('No   : '+r.id);L.push('Tgl  : '+r.tanggal);
       if(r.pelanggan)L.push('Plgn : '+r.pelanggan);
+      if(r.keterangan)L.push('Ket  : '+r.keterangan);
       L.push('--------------------------------');
       (r.items||[]).forEach(function(it){
         L.push(it.nama);
@@ -1388,6 +1415,25 @@
       else if(d.indexOf('62')!==0&&d.indexOf('8')===0)d='62'+d;
       return d;
     }
+
+    // ===== Bukti pembayaran hutang/piutang =====
+    function pilihBuktiPay(e){
+      var files=Array.prototype.slice.call(e.target.files||[]);
+      e.target.value='';
+      if(!files.length)return;
+      var sisa=6-payFiles.length;
+      if(sisa<=0){toast('Maksimal 6 bukti',true);return;}
+      files.slice(0,sisa).forEach(function(f){bacaFileKe(f,function(res){if(res){payFiles.push(res);renderPayBukti();}},1200);});
+    }
+    function renderPayBukti(){
+      document.getElementById('payBuktiGrid').innerHTML=payFiles.map(function(f,idx){
+        var inner=(f.mime.indexOf('image/')===0&&f.previewUrl)
+          ?'<img src="'+f.previewUrl+'">'
+          :'<div class="fico">📄</div><div class="fname">'+esc(f.name)+'</div>';
+        return '<div class="bukti-thumb">'+inner+'<button class="brm" onclick=\'hapusBuktiPay('+idx+')\'>✕</button></div>';
+      }).join('');
+    }
+    function hapusBuktiPay(idx){payFiles.splice(idx,1);renderPayBukti();}
 
     // ===== Hutang / Piutang =====
     function muatHutang(){
@@ -1441,12 +1487,20 @@
           +'<div class="hp-acts">'
           +(!lunas?'<button class="a-pay" onclick=\'openPay("'+x.id+'")\'>💰 Bayar/Cicil</button>':'')
           +(x.noHp&&!lunas?'<button class="a-wa" onclick=\'tagihWA("'+x.id+'")\'>📱 '+(x.tipe==='piutang'?'Tagih':'Ingatkan')+'</button>':'')
+          +'<button class="a-edit" onclick=\'editHp("'+x.id+'")\'>✏️ Edit</button>'
           +(x.riwayat&&x.riwayat.length?'<button onclick=\'toggleRiw("'+x.id+'")\'>🕐 Riwayat</button>':'')
           +'<button class="a-del" onclick=\'hapusHp("'+x.id+'","'+escAttr(x.nama)+'")\'>🗑️</button>'
           +'</div>'
           +(x.riwayat&&x.riwayat.length
             ?'<div class="hp-riwayat" id="riw_'+x.id+'">'+x.riwayat.map(function(h){
-                return '<div><span>'+esc(h.tgl)+(h.ket?' — '+esc(h.ket):'')+'</span><span class="num">'+rupiah(h.jumlah)+'</span></div>';
+                var bk='';
+                if(h.bukti&&h.bukti.length){
+                  bk='<div class="out-bukti" style="margin:5px 0 8px">'+h.bukti.map(function(b){
+                    return b.img?'<a href="'+b.url+'" target="_blank"><img src="'+b.thumb+'" loading="lazy"></a>'
+                                :'<a href="'+b.url+'" target="_blank" class="file-chip">📄 '+esc(b.name)+'</a>';
+                  }).join('')+'</div>';
+                }
+                return '<div><span>'+esc(h.tgl)+(h.ket?' — '+esc(h.ket):'')+'</span><span class="num">'+rupiah(h.jumlah)+'</span></div>'+bk;
               }).join('')+'</div>':'')
           +'</div>';
       });
@@ -1455,9 +1509,30 @@
     function toggleRiw(id){var el=document.getElementById('riw_'+id);if(el)el.classList.toggle('show');}
 
     function bukaFormHp(){
-      ['hp_nama','hp_noHp','hp_jumlah','hp_ket','hp_tempo'].forEach(function(id){document.getElementById(id).value='';});
+      ['hp_id','hp_nama','hp_noHp','hp_jumlah','hp_ket','hp_tempo'].forEach(function(id){document.getElementById(id).value='';});
       document.getElementById('hp_mulai').value=isoDate(new Date());
+      document.getElementById('hpModalTitle').textContent='Catat Hutang / Piutang';
+      document.getElementById('btnSaveHp').textContent='💾 Simpan';
       setTipeHp('piutang');
+      document.getElementById('hpOverlay').classList.add('show');
+    }
+    function toIso(d){ // 'dd/mm/yyyy' -> 'yyyy-mm-dd'
+      if(!d)return '';
+      var p=String(d).split('/');
+      return p.length===3?(p[2]+'-'+p[1]+'-'+p[0]):'';
+    }
+    function editHp(id){
+      var x=(HUTANG.list||[]).filter(function(a){return a.id===id;})[0];if(!x)return;
+      document.getElementById('hp_id').value=x.id;
+      document.getElementById('hp_nama').value=x.nama||'';
+      document.getElementById('hp_noHp').value=x.noHp||'';
+      document.getElementById('hp_jumlah').value=x.jumlah||0;
+      document.getElementById('hp_ket').value=x.ket||'';
+      document.getElementById('hp_mulai').value=toIso(x.tgl);
+      document.getElementById('hp_tempo').value=x.jatuhTempo||'';
+      document.getElementById('hpModalTitle').textContent='Edit Hutang / Piutang';
+      document.getElementById('btnSaveHp').textContent='💾 Simpan Perubahan';
+      setTipeHp(x.tipe);
       document.getElementById('hpOverlay').classList.add('show');
     }
     function tutupFormHp(){document.getElementById('hpOverlay').classList.remove('show');}
@@ -1475,14 +1550,16 @@
       var jumlah=Number(document.getElementById('hp_jumlah').value)||0;
       if(!nama){toast('Nama wajib diisi',true);return;}
       if(jumlah<=0){toast('Jumlah harus lebih dari 0',true);return;}
-      var btn=document.getElementById('btnSaveHp');btn.disabled=true;btn.textContent='Menyimpan…';
-      Server
-        .withSuccessHandler(function(res){HUTANG=res;renderHutang();tutupFormHp();btn.disabled=false;btn.textContent='💾 Simpan';toast('Tercatat ✓');})
-        .withFailureHandler(function(e){btn.disabled=false;btn.textContent='💾 Simpan';toast('Gagal: '+e.message,true);})
-        .saveHutang({tipe:TIPE_HP,nama:nama,noHp:document.getElementById('hp_noHp').value.trim(),
-          jumlah:jumlah,ket:document.getElementById('hp_ket').value.trim(),
-          tglMulai:document.getElementById('hp_mulai').value,
-          jatuhTempo:document.getElementById('hp_tempo').value});
+      var id=document.getElementById('hp_id').value;
+      var btn=document.getElementById('btnSaveHp');var label=btn.textContent;btn.disabled=true;btn.textContent='Menyimpan…';
+      var p={tipe:TIPE_HP,nama:nama,noHp:document.getElementById('hp_noHp').value.trim(),
+        jumlah:jumlah,ket:document.getElementById('hp_ket').value.trim(),
+        tglMulai:document.getElementById('hp_mulai').value,
+        jatuhTempo:document.getElementById('hp_tempo').value};
+      var call=Server
+        .withSuccessHandler(function(res){HUTANG=res;renderHutang();tutupFormHp();btn.disabled=false;btn.textContent=label;toast(id?'Diperbarui ✓':'Tercatat ✓');})
+        .withFailureHandler(function(e){btn.disabled=false;btn.textContent=label;toast('Gagal: '+e.message,true);});
+      if(id){p.id=id;call.editHutang(p);}else call.saveHutang(p);
     }
     function openPay(id){
       var x=(HUTANG.list||[]).filter(function(a){return a.id===id;})[0];if(!x)return;
@@ -1492,6 +1569,7 @@
       document.getElementById('pay_jumlah').value='';
       document.getElementById('pay_ket').value='';
       document.getElementById('pay_tgl').value=isoDate(new Date());
+      payFiles=[];renderPayBukti();
       document.getElementById('payOverlay').classList.add('show');
     }
     function tutupPay(){document.getElementById('payOverlay').classList.remove('show');}
@@ -1509,7 +1587,8 @@
         .withSuccessHandler(function(res){HUTANG=res;renderHutang();tutupPay();btn.disabled=false;btn.textContent='💾 Simpan Pembayaran';toast('Pembayaran tercatat ✓');})
         .withFailureHandler(function(e){btn.disabled=false;btn.textContent='💾 Simpan Pembayaran';toast('Gagal: '+e.message,true);})
         .bayarHutang({id:id,jumlah:jumlah,ket:document.getElementById('pay_ket').value.trim(),
-          tanggal:document.getElementById('pay_tgl').value});
+          tanggal:document.getElementById('pay_tgl').value,
+          files:payFiles.map(function(f){return {base64:f.base64,mime:f.mime,name:f.name};})});
     }
     function hapusHp(id,nama){
       if(!confirm('Hapus catatan "'+nama+'"?'))return;
@@ -1643,7 +1722,7 @@
           var jml=(t.items||[]).reduce(function(s,it){return s+(Number(it.qty)||0);},0);
           html+='<div class="trx-row"><div class="trx-main">'
             +'<div class="trx-info"><h4>'+esc(t.tgl)+(t.metode==='bon'?'<span class="bon-pill">BON</span>':'')+'</h4>'
-            +'<div class="tm">'+jml+' item'+(t.pelanggan?' • '+esc(t.pelanggan):'')+'</div></div>'
+            +'<div class="tm">'+jml+' item'+(t.pelanggan?' • '+esc(t.pelanggan):'')+(t.keterangan?'<br>📝 '+esc(t.keterangan):'')+'</div></div>'
             +'<div class="trx-right"><div class="tt num">'+rupiah(t.total)+'</div><div class="tl num">+'+rupiah(t.laba)+'</div></div></div>'
             +'<div class="trx-acts">'
             +'<button onclick=\'lihatStruk("'+t.id+'")\'>🧾 Struk</button>'
@@ -1677,7 +1756,7 @@
     }
     function lihatStruk(id){
       var t=(LAPORAN.transaksi||[]).filter(function(x){return x.id===id;})[0];if(!t)return;
-      lastReceipt={id:t.id,tanggal:t.tgl,pelanggan:t.pelanggan,noHp:t.noHp,items:t.items,
+      lastReceipt={id:t.id,tanggal:t.tgl,pelanggan:t.pelanggan,noHp:t.noHp,keterangan:t.keterangan||'',items:t.items,
         subtotal:t.subtotal,diskon:t.diskon,total:t.total,bayar:t.bayar,kembali:t.kembali,
         metode:t.metode,sisaBon:t.metode==='bon'?(t.total-t.bayar):0,
         namaToko:LAPORAN.namaToko||DATA.namaToko,alamatToko:LAPORAN.alamatToko||DATA.alamatToko};
@@ -1776,6 +1855,7 @@
       document.getElementById('etBayar').value=t.bayar||0;
       document.getElementById('etPelanggan').value=t.pelanggan||'';
       document.getElementById('etNoHp').value=t.noHp||'';
+      document.getElementById('etKet').value=t.keterangan||'';
       renderEditItems();
       document.getElementById('editTrxOverlay').classList.add('show');
     }
@@ -1829,7 +1909,8 @@
           diskon:Number(document.getElementById('etDiskon').value)||0,
           bayar:Number(document.getElementById('etBayar').value)||0,
           pelanggan:document.getElementById('etPelanggan').value.trim(),
-          noHp:document.getElementById('etNoHp').value.trim()});
+          noHp:document.getElementById('etNoHp').value.trim(),
+          keterangan:document.getElementById('etKet').value.trim()});
     }
 
     // ===== Overlay close =====
