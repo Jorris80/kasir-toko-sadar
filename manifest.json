@@ -1,0 +1,14 @@
+{
+  "name": "Kasir Toko",
+  "short_name": "Kasir",
+  "description": "Aplikasi kasir UMKM: barang, kasir, hutang-piutang, laporan.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f5c4a",
+  "theme_color": "#0f5c4a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
