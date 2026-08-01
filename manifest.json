@@ -5,10 +5,20 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#0f5c4a",
   "theme_color": "#0f5c4a",
+  "lang": "id",
+  "categories": ["business", "productivity", "finance"],
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Kasir", "short_name": "Kasir", "url": "./index.html#kasir" },
+    { "name": "Barang", "short_name": "Barang", "url": "./index.html#barang" },
+    { "name": "Hutang & Piutang", "short_name": "Hutang", "url": "./index.html#hutang" },
+    { "name": "Laporan", "short_name": "Laporan", "url": "./index.html#laporan" }
   ]
 }

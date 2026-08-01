@@ -112,6 +112,25 @@ Unggah semua file ini ke root repo: `index.html`, `sw.js`, `manifest.json`, `ico
 
 ---
 
+## Pasang sebagai Aplikasi (PWA)
+
+Hanya berfungsi pada **Mode B (GitHub Pages)** — Apps Script menyajikan halaman di dalam iframe sehingga Service Worker tidak diizinkan.
+
+1. Unggah ke root repo: `index.html`, `sw.js`, `manifest.json`, `icon.svg`.
+2. Buka situs GitHub Pages-nya di **Chrome Android** (atau Edge/Chrome desktop).
+3. Ketuk tombol **⬇️** di header aplikasi, atau menu browser → **Add to Home screen / Install**.
+4. Aplikasi terpasang dengan ikon sendiri, layar penuh tanpa address bar, dan **bisa dibuka walau tanpa internet**.
+
+Shortcut: tekan-tahan ikon aplikasi untuk lompat langsung ke Kasir, Barang, Hutang, atau Laporan.
+
+**Setelah memperbarui kode:** naikkan angka versi di baris pertama `sw.js` (`kasir-toko-v5` → `v6`) supaya perangkat mengambil versi terbaru.
+
+## Kalau tampilan terasa berhenti / tidak merespons
+
+Sudah ditangani sejak versi ini: perpindahan tab tidak lagi menunggu jaringan, setiap panggilan server dibatasi 25 detik, dan error tidak lagi mematikan aplikasi. Bila data terasa basi, ketuk tombol **🔄** di header untuk menyegarkan tanpa perlu me-refresh halaman.
+
+---
+
 ## Struktur data (Google Sheet)
 
 | Sheet | Isi |

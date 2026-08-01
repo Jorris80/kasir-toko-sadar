@@ -39,7 +39,10 @@
     .brand .mark{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:19px;border:1px solid rgba(255,255,255,.25);flex-shrink:0;overflow:hidden}
     .brand .mark img{width:100%;height:100%;object-fit:cover}
     .brand .mark.has-img{background:#fff;padding:0}
-    .brand{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
+    .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer}
+    .brand h1,.brand p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hd-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#fff;width:38px;height:38px;border-radius:11px;cursor:pointer;font-size:16px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-family:inherit}
+    .hd-btn:active{background:rgba(255,255,255,.3)}
     .btn-mic{background:#6d5bd0;color:#fff;padding:13px 15px;font-size:15px}
     .btn-mic.on{animation:micpulse 1s infinite}
     .with-btn .btn-mic{padding:0 14px;border-radius:12px}
@@ -396,6 +399,8 @@
         <div class="mark" id="brandMark">🏪</div>
         <div><h1 id="brandToko">Kasir Toko</h1><p id="pageSub">Kasir</p></div>
       </div>
+      <button class="hd-btn" id="btnInstall" onclick="pasangApp()" title="Pasang aplikasi" style="display:none">⬇️</button>
+      <button class="hd-btn" onclick="muatUlang()" title="Segarkan data">🔄</button>
     </div>
   </header>
   <div id="syncBar"></div>
@@ -885,19 +890,30 @@
       };
 
       // ---- panggilan jaringan langsung ----
+      var TIMEOUT_MS=25000;
       function rawCall(fn,arg,ok,err){
+        // pengaman: apapun yang terjadi, salah satu callback pasti dipanggil sekali
+        var done=false;
+        var timer=setTimeout(function(){
+          if(done)return;done=true;
+          err(new Error('net:Server tidak merespons (timeout).'));
+        },TIMEOUT_MS);
+        function OK(d){if(done)return;done=true;clearTimeout(timer);try{ok(d);}catch(e){console.error(e);}}
+        function ERR(e){if(done)return;done=true;clearTimeout(timer);try{err(e instanceof Error?e:new Error((e&&e.message)||'Gagal'));}catch(x){console.error(x);}}
+
         if(API_URL){
           fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,arg:arg===undefined?null:arg})})
             .then(function(r){return r.json();})
-            .then(function(res){if(res&&res.ok)ok(res.data);else err(new Error((res&&res.error)||'Gagal memproses'));})
-            .catch(function(e){err(new Error('net:'+e.message));});
+            .then(function(res){if(res&&res.ok)OK(res.data);else ERR(new Error((res&&res.error)||'Gagal memproses'));})
+            .catch(function(e){ERR(new Error('net:'+e.message));});
           return;
         }
         if(typeof google!=='undefined'&&google.script&&google.script.run){
-          google.script.run.withSuccessHandler(ok).withFailureHandler(err)[fn](arg);
+          try{google.script.run.withSuccessHandler(OK).withFailureHandler(ERR)[fn](arg);}
+          catch(e){ERR(new Error('net:'+e.message));}
           return;
         }
-        err(new Error('net:Belum tersambung ke server.'));
+        ERR(new Error('net:Belum tersambung ke server.'));
       }
 
       // ---- antrian ----
@@ -998,16 +1014,30 @@
     // ===== Navigasi =====
     function showTab(t){
       TAB=t;
-      ['kasir','barang','hutang','laporan'].forEach(function(x){
-        document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==t);
-        document.getElementById('nav-'+x).classList.toggle('active',x===t);
+      // 1) Pindah tampilan dulu — selalu instan, tidak menunggu jaringan
+      try{
+        ['kasir','barang','hutang','laporan'].forEach(function(x){
+          var el=document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1));
+          if(el)el.classList.toggle('hidden',x!==t);
+          var nb=document.getElementById('nav-'+x);
+          if(nb)nb.classList.toggle('active',x===t);
+        });
+        document.getElementById('pageSub').textContent=SUBS[t]||'';
+        document.body.classList.toggle('kasir-active',t==='kasir');
+      }catch(e){}
+      // 2) Gambar dari data yang sudah ada (tanpa spinner)
+      safe(function(){
+        if(t==='kasir')renderPos();
+        else if(t==='barang')render();
+        else if(t==='hutang')renderHutang();
+        else if(t==='laporan')renderLaporan();
       });
-      document.getElementById('pageSub').textContent=SUBS[t]||'';
-      document.body.classList.toggle('kasir-active',t==='kasir');
-      if(t==='kasir')renderPos();
+      // 3) Segarkan dari server di latar belakang
       if(t==='hutang')muatHutang();
       if(t==='laporan')muatLaporan();
     }
+    // Jalankan fungsi render dengan pengaman: satu error tidak mematikan aplikasi
+    function safe(fn){try{fn();}catch(e){console.error(e);}}
 
     // ===== Load barang =====
     function muat(){
@@ -1449,13 +1479,21 @@
     function hapusBuktiPay(idx){payFiles.splice(idx,1);renderPayBukti();}
 
     // ===== Hutang / Piutang =====
-    function muatHutang(){
+    var LOADING={hutang:false,laporan:false};
+    function muatHutang(force){
       var box=document.getElementById('hpList');
-      if(!googleReady()){offlineMsg(box);return;}
-      box.innerHTML='<div class="spinner"></div>';
+      var punya=HUTANG&&HUTANG.list&&HUTANG.list.length>=0&&Sync.cache('hutang');
+      if(!googleReady()){if(!punya)offlineMsg(box);else safe(renderHutang);return;}
+      if(LOADING.hutang&&!force)return;
+      LOADING.hutang=true;
+      if(!punya)box.innerHTML='<div class="spinner"></div>';
       Server
-        .withSuccessHandler(function(res){HUTANG=res;renderHutang();})
-        .withFailureHandler(function(e){box.innerHTML=stateKosong('⚠️','Gagal memuat',e.message);})
+        .withSuccessHandler(function(res){LOADING.hutang=false;HUTANG=res;safe(renderHutang);})
+        .withFailureHandler(function(e){
+          LOADING.hutang=false;
+          if(punya){safe(renderHutang);toast('Gagal menyegarkan data hutang',true);}
+          else box.innerHTML=stateKosong('⚠️','Gagal memuat',esc(e.message)+'<br><br><button class="btn btn-primary" onclick="muatHutang(1)">Coba Lagi</button>');
+        })
         .getHutang();
     }
     function setHpFilter(f,el){
@@ -1632,13 +1670,20 @@
     }
 
     // ===== Laporan =====
-    function muatLaporan(){
+    function muatLaporan(force){
       var box=document.getElementById('lapContent');
-      if(!googleReady()){offlineMsg(box);return;}
-      box.innerHTML='<div class="spinner"></div>';
+      var punya=Sync.cache('laporan');
+      if(!googleReady()){if(!punya)offlineMsg(box);else safe(renderLaporan);return;}
+      if(LOADING.laporan&&!force)return;
+      LOADING.laporan=true;
+      if(!punya)box.innerHTML='<div class="spinner"></div>';
       Server
-        .withSuccessHandler(function(res){LAPORAN=res;renderLaporan();})
-        .withFailureHandler(function(e){box.innerHTML=stateKosong('⚠️','Gagal memuat',e.message);})
+        .withSuccessHandler(function(res){LOADING.laporan=false;LAPORAN=res;safe(renderLaporan);})
+        .withFailureHandler(function(e){
+          LOADING.laporan=false;
+          if(punya){safe(renderLaporan);toast('Gagal menyegarkan laporan',true);}
+          else box.innerHTML=stateKosong('⚠️','Gagal memuat',esc(e.message)+'<br><br><button class="btn btn-primary" onclick="muatLaporan(1)">Coba Lagi</button>');
+        })
         .getLaporan();
     }
     function setPeriode(p,el){
@@ -2211,19 +2256,90 @@
       });
     }
 
+    // Segarkan semua data tanpa reload halaman
+    function muatUlang(){
+      LOADING.hutang=false;LOADING.laporan=false;
+      toast('Menyegarkan…');
+      muat();
+      if(TAB==='hutang')muatHutang(1);
+      if(TAB==='laporan')muatLaporan(1);
+      if(!Sync.isOffline())Sync.flush();
+    }
+
+    // ===== Penangkap error global: aplikasi tidak diam-diam mati =====
+    window.addEventListener('error',function(e){
+      console.error(e.error||e.message);
+      ['hutang','laporan'].forEach(function(k){LOADING[k]=false;});
+      toast('Terjadi gangguan kecil, silakan coba lagi',true);
+    });
+    window.addEventListener('unhandledrejection',function(e){
+      console.error(e.reason);
+      ['hutang','laporan'].forEach(function(k){LOADING[k]=false;});
+    });
+
+    // ===== Pasang sebagai aplikasi (PWA) =====
+    var deferredPrompt=null;
+    window.addEventListener('beforeinstallprompt',function(e){
+      e.preventDefault();deferredPrompt=e;
+      var b=document.getElementById('btnInstall');if(b)b.style.display='inline-flex';
+    });
+    window.addEventListener('appinstalled',function(){
+      deferredPrompt=null;
+      var b=document.getElementById('btnInstall');if(b)b.style.display='none';
+      toast('Aplikasi terpasang ✓');
+    });
+    function pasangApp(){
+      if(!deferredPrompt){
+        toast('Buka menu browser → "Add to Home screen" untuk memasang',true);return;
+      }
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(){deferredPrompt=null;
+        var b=document.getElementById('btnInstall');if(b)b.style.display='none';});
+    }
+
     // ===== Init =====
     makeClearable();
     Sync.setOnSync(hydrateFromCache);
     hydrateFromCache();
     Sync.bar();
     setMetode('tunai');
-    showTab('kasir');
+
+    // Tab awal bisa dari shortcut PWA (#kasir, #barang, #hutang, #laporan)
+    var tabAwal=(location.hash||'').replace('#','');
+    showTab(['kasir','barang','hutang','laporan'].indexOf(tabAwal)>-1?tabAwal:'kasir');
+    window.addEventListener('hashchange',function(){
+      var t=(location.hash||'').replace('#','');
+      if(['kasir','barang','hutang','laporan'].indexOf(t)>-1)showTab(t);
+    });
+
     muat();
     if(!Sync.isOffline())Sync.flush();
 
+    // Segarkan data saat aplikasi dibuka kembali (kembali dari background)
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='visible'&&!Sync.isOffline()){
+        LOADING.hutang=false;LOADING.laporan=false;
+        Sync.flush();
+      }
+    });
+
     // Service worker (hanya jalan di hosting statis spt GitHub Pages, bukan Apps Script)
-    if('serviceWorker' in navigator && location.protocol==='https:' && location.hostname.indexOf('googleusercontent')<0 && location.hostname.indexOf('google.com')<0){
-      window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+    if('serviceWorker' in navigator && location.protocol==='https:' &&
+       location.hostname.indexOf('googleusercontent')<0 && location.hostname.indexOf('google.com')<0){
+      window.addEventListener('load',function(){
+        navigator.serviceWorker.register('sw.js').then(function(reg){
+          // bila ada versi baru, pakai langsung tanpa perlu tutup-buka aplikasi
+          reg.addEventListener('updatefound',function(){
+            var nw=reg.installing;if(!nw)return;
+            nw.addEventListener('statechange',function(){
+              if(nw.state==='installed'&&navigator.serviceWorker.controller){
+                try{nw.postMessage('skipWaiting');}catch(e){}
+                toast('Versi baru siap — buka ulang aplikasi');
+              }
+            });
+          });
+        }).catch(function(){});
+      });
     }
   </script>
 </body>
