@@ -361,6 +361,23 @@
     .clearwrap>input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     .clearwrap>input[type=number]{-moz-appearance:textfield}
 
+    /* ===== Tentang / Legal ===== */
+    .about-head{display:flex;align-items:center;gap:12px}
+    .about-head .ab-ico{width:52px;height:52px;border-radius:14px;background:var(--primary-soft);display:grid;place-items:center;font-size:24px;flex-shrink:0;overflow:hidden}
+    .about-head .ab-ico img{width:100%;height:100%;object-fit:cover}
+    .about-head h3{font-size:17px;font-weight:800}
+    .about-head p{font-size:12.5px;color:var(--ink-soft);font-weight:600}
+    .ab-pill{display:inline-block;background:var(--primary-soft);color:var(--primary-d);font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:7px;margin-left:4px}
+    .legal{font-size:13px;line-height:1.65;color:var(--ink);display:flex;flex-direction:column;gap:9px;max-height:46vh;overflow-y:auto;padding-right:3px}
+    .legal h4{font-size:14.5px;font-weight:800}
+    .legal p{color:#3d4a44}
+    .legal b{color:var(--ink)}
+    .legal ul{padding-left:18px;display:flex;flex-direction:column;gap:4px;color:#3d4a44}
+    .ab-rows{display:flex;flex-direction:column;gap:1px;background:var(--line);border-radius:11px;overflow:hidden;border:1px solid var(--line)}
+    .ab-rows div{display:flex;justify-content:space-between;background:#fafbfb;padding:10px 12px;font-size:12.5px;font-weight:600}
+    .ab-rows div span:last-child{color:var(--ink-soft)}
+    .ab-note{font-size:11.5px;color:var(--ink-soft);font-weight:600}
+
     /* ===== Lightbox foto ===== */
     .lightbox{position:fixed;inset:0;background:rgba(8,16,13,.95);z-index:80;display:none;flex-direction:column;touch-action:none}
     .lightbox.show{display:flex}
@@ -401,6 +418,7 @@
       </div>
       <button class="hd-btn" id="btnInstall" onclick="pasangApp()" title="Pasang aplikasi" style="display:none">⬇️</button>
       <button class="hd-btn" onclick="muatUlang()" title="Segarkan data">🔄</button>
+      <button class="hd-btn" onclick="bukaAbout()" title="Tentang aplikasi">ℹ️</button>
     </div>
   </header>
   <div id="syncBar"></div>
@@ -729,6 +747,67 @@
     </div>
   </div>
 
+  <!-- ===== Modal Tentang / Legal ===== -->
+  <div class="overlay" id="aboutOverlay">
+    <div class="modal" style="max-width:520px">
+      <div class="modal-head"><h2>ℹ️ Tentang Aplikasi</h2><button class="x" onclick="tutupAbout()">✕</button></div>
+      <div class="form">
+        <div class="about-head">
+          <div class="ab-ico">🏪</div>
+          <div>
+            <h3 id="abNama">Kasir Toko</h3>
+            <p>Versi <b id="abVersi">-</b> <span id="abMode" class="ab-pill"></span></p>
+          </div>
+        </div>
+
+        <div class="chips" id="abTabs">
+          <div class="chip active" onclick="abTab('info',this)">Info</div>
+          <div class="chip" onclick="abTab('sk',this)">Syarat &amp; Ketentuan</div>
+          <div class="chip" onclick="abTab('privasi',this)">Privasi</div>
+        </div>
+
+        <div class="legal" id="abInfo">
+          <p>Aplikasi kasir sederhana untuk toko kecil/UMKM: pencatatan barang &amp; stok, transaksi kasir (tunai/bon), hutang-piutang, pengeluaran, dan laporan keuangan.</p>
+          <ul>
+            <li>Data tersimpan di <b>Google Sheets</b> milik Anda sendiri.</li>
+            <li>Foto tersimpan di <b>Google Drive</b> milik Anda sendiri.</li>
+            <li>Bisa dipakai <b>offline</b>; perubahan tersinkron saat online.</li>
+          </ul>
+          <div class="ab-rows">
+            <div><span>Penyimpanan data</span><span id="abStore">Google Sheets</span></div>
+            <div><span>Status jaringan</span><span id="abNet">-</span></div>
+            <div><span>Menunggu sinkron</span><span id="abQueue">-</span></div>
+          </div>
+          <button class="btn btn-ghost" style="width:100%" onclick="bersihkanCacheLokal()">🧹 Bersihkan Data Tersimpan di HP</button>
+          <p class="ab-note">Membersihkan data lokal tidak menghapus data di Google Sheets. Perubahan yang belum tersinkron akan hilang.</p>
+        </div>
+
+        <div class="legal hidden" id="abSK">
+          <h4>Syarat &amp; Ketentuan</h4>
+          <p><b>1. Penerimaan.</b> Dengan menggunakan aplikasi ini, Anda setuju pada ketentuan berikut. Bila tidak setuju, mohon berhenti menggunakan aplikasi.</p>
+          <p><b>2. Sifat aplikasi.</b> Aplikasi ini adalah alat bantu pencatatan usaha. Aplikasi disediakan "sebagaimana adanya" tanpa jaminan dalam bentuk apa pun.</p>
+          <p><b>3. Tanggung jawab pengguna.</b> Anda bertanggung jawab penuh atas kebenaran data yang dimasukkan, keamanan akun Google yang dipakai, serta pembuatan cadangan (backup) data.</p>
+          <p><b>4. Bukan nasihat profesional.</b> Angka laba, margin, dan laporan pada aplikasi adalah perhitungan otomatis untuk keperluan internal, bukan nasihat akuntansi, perpajakan, atau keuangan. Untuk pelaporan pajak atau audit, gunakan pembukuan resmi dan konsultasikan dengan ahlinya.</p>
+          <p><b>5. Batasan tanggung jawab.</b> Pembuat aplikasi tidak bertanggung jawab atas kerugian, kehilangan data, kesalahan perhitungan, atau gangguan usaha yang timbul dari penggunaan aplikasi, termasuk akibat gangguan layanan Google, koneksi internet, atau perangkat Anda.</p>
+          <p><b>6. Ketersediaan layanan.</b> Aplikasi bergantung pada layanan pihak ketiga (Google Sheets, Google Drive, Google Apps Script). Perubahan atau gangguan pada layanan tersebut dapat memengaruhi aplikasi.</p>
+          <p><b>7. Penggunaan yang wajar.</b> Dilarang memakai aplikasi untuk kegiatan yang melanggar hukum yang berlaku di Indonesia.</p>
+          <p><b>8. Perubahan.</b> Ketentuan dapat diperbarui sewaktu-waktu seiring pembaruan aplikasi.</p>
+        </div>
+
+        <div class="legal hidden" id="abPrivasi">
+          <h4>Pemberitahuan Privasi</h4>
+          <p><b>Data disimpan di akun Anda sendiri.</b> Aplikasi ini tidak memiliki server sendiri. Seluruh data (barang, transaksi, hutang-piutang, pengeluaran, foto) tersimpan pada Google Sheets dan Google Drive milik pemilik toko. Pembuat aplikasi tidak menerima, menyimpan, atau mengakses data Anda.</p>
+          <p><b>Data yang tercatat.</b> Nama barang, harga, stok, transaksi penjualan, serta — bila Anda isi — nama pelanggan, nomor WhatsApp, catatan hutang-piutang, dan foto bukti pembayaran/pengeluaran.</p>
+          <p><b>Data pelanggan.</b> Bila Anda mencatat nama dan nomor WhatsApp pelanggan, Anda bertanggung jawab memperoleh persetujuan mereka dan menggunakan data itu hanya untuk keperluan transaksi dan penagihan, sesuai UU Perlindungan Data Pribadi (UU No. 27 Tahun 2022).</p>
+          <p><b>Penyimpanan di perangkat.</b> Untuk mode offline, sebagian data disimpan di penyimpanan lokal peramban (localStorage) pada perangkat ini. Data ini dapat dihapus lewat tombol "Bersihkan Data Tersimpan di HP" atau dengan menghapus data aplikasi/peramban.</p>
+          <p><b>Izin perangkat.</b> Kamera dipakai hanya untuk memindai barcode dan mengambil foto barang/bukti. Mikrofon dipakai hanya saat Anda menekan tombol suara. Keduanya tidak berjalan di latar belakang dan tidak merekam tanpa perintah Anda.</p>
+          <p><b>Pihak ketiga.</b> Fitur suara memakai layanan pengenalan suara bawaan peramban (Google). Pengiriman struk memakai aplikasi WhatsApp di perangkat Anda. Berlaku kebijakan privasi masing-masing layanan tersebut.</p>
+          <p><b>Tanpa iklan &amp; tanpa pelacakan.</b> Aplikasi ini tidak memuat iklan dan tidak melakukan pelacakan aktivitas pengguna.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== Lightbox Foto ===== -->
   <div class="lightbox" id="lightbox">
     <div class="lb-top">
@@ -771,15 +850,44 @@
       function lsGet(k){try{return localStorage.getItem(k);}catch(e){return mem[k]||null;}}
       function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){mem[k]=v;}}
       function load(k,def){try{var s=lsGet(k);return s?JSON.parse(s):def;}catch(e){return def;}}
-      function save(k,v){lsSet(k,JSON.stringify(v));}
+
+      // Batas agar cache tetap ringan di HP
+      var MAX_TRX=200, MAX_OUT=100, MAX_HP=200;
+      function ringkas(k,v){
+        try{
+          if(k===K.laporan&&v){
+            v={transaksi:(v.transaksi||[]).slice(0,MAX_TRX),pengeluaran:(v.pengeluaran||[]).slice(0,MAX_OUT)};
+          }else if(k===K.hutang&&v){
+            v={list:(v.list||[]).slice(0,MAX_HP)};
+          }
+          // buang foto base64 (bisa MB) — thumbnail Drive tetap dipakai saat online
+          return JSON.parse(JSON.stringify(v,function(key,val){
+            return (typeof val==='string'&&val.length>2000&&val.indexOf('data:')===0)?'':val;
+          }));
+        }catch(e){return v;}
+      }
+
+      // Tulis tertunda: tab tidak ikut menunggu localStorage
+      var tunda={},timerTulis={};
+      function save(k,v){
+        tunda[k]=v;
+        if(timerTulis[k])return;
+        timerTulis[k]=setTimeout(function(){
+          var val=tunda[k];delete tunda[k];timerTulis[k]=null;
+          try{lsSet(k,JSON.stringify(ringkas(k,val)));}
+          catch(e){try{lsSet(k,JSON.stringify(ringkas(k,val)));}catch(x){}}
+        },300);
+      }
+      // data terbaru dibaca dari memori dulu, baru localStorage
+      function loadLive(k,def){return (tunda[k]!==undefined)?tunda[k]:load(k,def);}
       function isOffline(){return !navigator.onLine;}
 
       // ---- cache ----
       function meta(){return load(K.meta,{namaToko:'',alamatToko:'',logoUrl:'',stokMenipis:5});}
       function setMeta(d){if(d&&d.namaToko!==undefined){var m=meta();save(K.meta,{namaToko:d.namaToko||m.namaToko||'',alamatToko:(d.alamatToko!==undefined?d.alamatToko:m.alamatToko)||'',logoUrl:(d.logoUrl!==undefined?d.logoUrl:m.logoUrl)||'',stokMenipis:d.stokMenipis||m.stokMenipis||5});}}
-      function getB(){return load(K.barang,null);} function setB(v){save(K.barang,v);}
-      function getL(){return load(K.laporan,null);} function setL(v){save(K.laporan,v);}
-      function getH(){return load(K.hutang,null);} function setH(v){save(K.hutang,v);}
+      function getB(){return loadLive(K.barang,null);} function setB(v){save(K.barang,v);}
+      function getL(){return loadLive(K.laporan,null);} function setL(v){save(K.laporan,v);}
+      function getH(){return loadLive(K.hutang,null);} function setH(v){save(K.hutang,v);}
       function cache(name){return name==='barang'?getB():name==='laporan'?getL():name==='hutang'?getH():null;}
       function metaShape(){var m=meta();return {namaToko:m.namaToko,alamatToko:m.alamatToko,logoUrl:m.logoUrl||'',stokMenipis:m.stokMenipis};}
       function shpB(b){return Object.assign({items:b.items,categories:b.categories},metaShape());}
@@ -917,10 +1025,14 @@
       }
 
       // ---- antrian ----
-      function queue(){return load(K.queue,[]);}
-      function enqueue(fn,arg){var q=queue();q.push({id:'Q'+Date.now()+Math.random().toString(36).slice(2,6),fn:fn,arg:arg});save(K.queue,q);}
+      // Antrian ditulis LANGSUNG (bukan tertunda) — ukurannya kecil dan
+      // tidak boleh hilang bila aplikasi ditutup mendadak.
+      var qMem=null;
+      function queue(){if(qMem===null)qMem=load(K.queue,[]);return qMem;}
+      function saveQueue(q){qMem=q;try{lsSet(K.queue,JSON.stringify(q));}catch(e){}}
+      function enqueue(fn,arg){var q=queue().slice();q.push({id:'Q'+Date.now()+Math.random().toString(36).slice(2,6),fn:fn,arg:arg});saveQueue(q);}
       function pending(){return queue().length;}
-      function buang(){save(K.queue,[]);bar();}
+      function buang(){saveQueue([]);bar();}
 
       // ---- sinkron ----
       var syncing=false,onSync=null,errMsg='';
@@ -933,7 +1045,7 @@
           var q=queue();
           if(!q.length){syncing=false;refreshAll(function(){bar();if(cb)cb();});return;}
           var item=q[0];
-          rawCall(item.fn,item.arg,function(){var cur=queue();cur.shift();save(K.queue,cur);bar();next();},
+          rawCall(item.fn,item.arg,function(){var cur=queue().slice();cur.shift();saveQueue(cur);bar();next();},
             function(e){syncing=false;if((''+e.message).indexOf('net:')===0){bar();}else{errMsg=e.message;bar();toast('Sinkron tertahan: '+e.message,true);}});
         })();
       }
@@ -1012,7 +1124,12 @@
     function offlineMsg(el){el.innerHTML=stateKosong('🔌','Belum tersambung','Mode Apps Script: buka lewat URL Web App (…/exec) dan pastikan file HTML bernama <b>index</b>.<br>Mode GitHub Pages: isi <b>API_URL</b> di bagian atas script.');}
 
     // ===== Navigasi =====
-    function showTab(t){
+    function showTab(t,fromBack){
+      if(!fromBack&&TAB&&TAB!==t){
+        if(riwayatTab[riwayatTab.length-1]!==TAB)riwayatTab.push(TAB);
+        if(riwayatTab.length>3)riwayatTab.shift();   // cukup 3 langkah mundur
+        dorongState();
+      }
       TAB=t;
       // 1) Pindah tampilan dulu — selalu instan, tidak menunggu jaringan
       try{
@@ -1053,7 +1170,20 @@
     }
 
     // ===== Tab Barang =====
+    var brgSig='', posSig='';
+    function sidikBarang(){
+      var it=DATA.items||[],n=it.length,cs=0,txt=0;
+      for(var i=0;i<n;i++){
+        var x=it[i];
+        cs+=(x.stok||0)+(x.hargaJual||0)+(x.hargaBeli||0)+(x.diskon||0);
+        txt+=(x.nama||'').length+(x.kategori||'').length+(x.barcode||'').length+(x.fotoUrl||'').length;
+      }
+      return n+'|'+cs+'|'+txt+'|'+(n?it[0].id:'')+'|'+(DATA.stokMenipis||0);
+    }
     function render(){
+      var sig=sidikBarang()+'|'+FILTER_KAT+'|'+(document.getElementById('search').value||'');
+      if(sig===brgSig&&document.getElementById('list').children.length)return;
+      brgSig=sig;
       document.getElementById('statTotal').textContent=DATA.items.length;
       var avg=DATA.items.length?DATA.items.reduce(function(s,i){return s+(i.margin||0);},0)/DATA.items.length:0;
       document.getElementById('statMargin').textContent=(Math.round(avg*10)/10)+'%';
@@ -1101,8 +1231,8 @@
       mk(document.getElementById('posChips'),POS_KAT,'setPosKat');
       document.getElementById('katList').innerHTML=DATA.categories.map(function(k){return '<option value="'+escAttr(k)+'">';}).join('');
     }
-    function setKat(k){FILTER_KAT=k;render();}
-    function setPosKat(k){POS_KAT=k;renderPos();renderChips();}
+    function setKat(k){FILTER_KAT=k;brgSig='';render();}
+    function setPosKat(k){POS_KAT=k;posSig='';renderPos();renderChips();}
 
     // ===== Form barang =====
     function bukaForm(){
@@ -1188,7 +1318,7 @@
     function openScan(t){
       SCAN_TARGET=t;
       refreshClear();
-      document.getElementById('scanOverlay').classList.add('show');
+      document.getElementById('scanOverlay').classList.add('show');dorongState();
       document.getElementById('scanHint').textContent='Menyiapkan kamera…';
       document.getElementById('scanFile').value='';
       startCamera();
@@ -1227,6 +1357,10 @@
     // ===== Kasir =====
     function renderPos(){
       var box=document.getElementById('posList');if(!box)return;
+      var keranjang='';for(var k in CART)keranjang+=k+':'+CART[k].qty+',';
+      var sig=sidikBarang()+'|'+POS_KAT+'|'+(document.getElementById('posSearch').value||'')+'|'+keranjang;
+      if(sig===posSig&&box.children.length)return;
+      posSig=sig;
       var q=(document.getElementById('posSearch').value||'').toLowerCase().trim();
       var items=DATA.items.filter(function(i){
         var ok=POS_KAT==='semua'||i.kategori===POS_KAT;
@@ -1417,7 +1551,7 @@
         +'<div class="s-foot">Terima kasih atas kunjungan Anda 🙏</div>';
       document.getElementById('strukBody').innerHTML=html;
       refreshClear();
-      document.getElementById('receiptOverlay').classList.add('show');
+      document.getElementById('receiptOverlay').classList.add('show');dorongState();
     }
     function tutupStruk(){document.getElementById('receiptOverlay').classList.remove('show');}
     function transaksiBaru(){
@@ -1501,10 +1635,14 @@
       var c=document.getElementById('hpChips').children;
       for(var i=0;i<c.length;i++)c[i].classList.remove('active');
       if(el)el.classList.add('active');
-      renderHutang();
+      hpSig='';renderHutang();
     }
+    var hpSig='';
     function renderHutang(){
       var all=HUTANG.list||[];
+      var sigAwal=[all.length,HP_FILTER,all.length?(all[0].id+':'+all[0].sisa+':'+all[0].status):''].join('|');
+      var boxAwal=document.getElementById('hpList');
+      if(sigAwal===hpSig&&boxAwal.children.length)return;
       var pi=all.filter(function(x){return x.tipe==='piutang'&&x.status==='belum';});
       var hu=all.filter(function(x){return x.tipe==='hutang'&&x.status==='belum';});
       document.getElementById('hpTotPiutang').textContent=rupiah(pi.reduce(function(s,x){return s+x.sisa;},0));
@@ -1518,6 +1656,7 @@
         return x.tipe===HP_FILTER&&x.status==='belum';
       });
       var box=document.getElementById('hpList');
+      hpSig=sigAwal;
       if(!list.length){box.innerHTML=stateKosong('📒','Tidak ada catatan','pada filter ini.');return;}
       var html='';
       list.forEach(function(x){
@@ -1566,7 +1705,7 @@
       document.getElementById('btnSaveHp').textContent='💾 Simpan';
       setTipeHp('piutang');
       refreshClear();
-      document.getElementById('hpOverlay').classList.add('show');
+      document.getElementById('hpOverlay').classList.add('show');dorongState();
     }
     function toIso(d){ // 'dd/mm/yyyy' -> 'yyyy-mm-dd'
       if(!d)return '';
@@ -1586,7 +1725,7 @@
       document.getElementById('btnSaveHp').textContent='💾 Simpan Perubahan';
       setTipeHp(x.tipe);
       refreshClear();
-      document.getElementById('hpOverlay').classList.add('show');
+      document.getElementById('hpOverlay').classList.add('show');dorongState();
     }
     function tutupFormHp(){document.getElementById('hpOverlay').classList.remove('show');}
     function setTipeHp(t){
@@ -1624,7 +1763,7 @@
       document.getElementById('pay_tgl').value=isoDate(new Date());
       payFiles=[];renderPayBukti();
       refreshClear();
-      document.getElementById('payOverlay').classList.add('show');
+      document.getElementById('payOverlay').classList.add('show');dorongState();
     }
     function tutupPay(){document.getElementById('payOverlay').classList.remove('show');}
     function payLunas(){
@@ -1691,6 +1830,7 @@
       var c=document.getElementById('periodeChips').children;
       for(var i=0;i<c.length;i++)c[i].classList.remove('active');
       if(el)el.classList.add('active');
+      TRX_TAMPIL=50;lapSig='';
       document.getElementById('dateRange').classList.toggle('show',p==='custom');
       if(p==='custom'){
         var s=document.getElementById('dStart'),e2=document.getElementById('dEnd');
@@ -1716,8 +1856,17 @@
     function statCard(cls,label,val,sub){
       return '<div class="stat '+cls+'"><div class="label">'+label+'</div><div class="val num">'+val+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>';
     }
+    var TRX_TAMPIL=50, lapSig='';
+    function tampilLagi(){TRX_TAMPIL+=50;lapSig='';renderLaporan();}
     function renderLaporan(){
       var box=document.getElementById('lapContent');
+      // Cek perubahan lebih dulu — hindari agregasi ulang ribuan transaksi tiap pindah tab
+      var T=LAPORAN.transaksi||[], O=LAPORAN.pengeluaran||[];
+      var sigAwal=[T.length,O.length,T.length?T[0].id:'',O.length?O[0].id:'',
+        PERIODE,TRX_TAMPIL,
+        document.getElementById('dStart').value,document.getElementById('dEnd').value].join('|');
+      if(sigAwal===lapSig&&box.children.length)return;
+      lapSig=sigAwal;
       var R=rentang();
       var list=(LAPORAN.transaksi||[]).filter(function(t){return t.ts>=R.start&&t.ts<=R.end;});
       var outs=(LAPORAN.pengeluaran||[]).filter(function(o){return o.ts>=R.start&&o.ts<=R.end;});
@@ -1734,6 +1883,7 @@
       });
       var pengeluaran=outs.reduce(function(s,o){return s+o.jumlah;},0);
       var bersih=laba-pengeluaran;
+
 
       var html='<div class="stats">'
         +statCard('green','Omzet',rupiah(omzet),list.length+' transaksi • '+itemN+' item')
@@ -1761,7 +1911,7 @@
 
       if(outs.length){
         html+='<div class="panel"><h3>💸 Pengeluaran ('+outs.length+')</h3>';
-        outs.forEach(function(o){
+        outs.slice(0,TRX_TAMPIL).forEach(function(o){
           var bk='';
           if(o.bukti&&o.bukti.length){
             bk='<div class="out-bukti">'+o.bukti.map(function(b){
@@ -1778,8 +1928,9 @@
       }
 
       if(list.length){
+        var tampil=list.slice(0,TRX_TAMPIL);
         html+='<div class="panel"><h3>🧾 Riwayat Transaksi ('+list.length+')</h3>';
-        list.forEach(function(t){
+        tampil.forEach(function(t){
           var jml=(t.items||[]).reduce(function(s,it){return s+(Number(it.qty)||0);},0);
           html+='<div class="trx-row"><div class="trx-main">'
             +'<div class="trx-info"><h4>'+esc(t.tgl)+(t.metode==='bon'?'<span class="bon-pill">BON</span>':'')+'</h4>'
@@ -1790,6 +1941,8 @@
             +'<button onclick=\'openEditTrx("'+t.id+'")\'>✏️ Edit</button>'
             +'<button class="a-del" onclick=\'hapusTrx("'+t.id+'")\'>🗑️ Hapus</button></div></div>';
         });
+        if(list.length>tampil.length)
+          html+='<button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="tampilLagi()">Muat '+Math.min(50,list.length-tampil.length)+' transaksi lagi ('+(list.length-tampil.length)+' tersisa)</button>';
         html+='</div>';
       }
 
@@ -1870,7 +2023,7 @@
       document.getElementById('out_tgl').value=isoDate(new Date());
       outFiles=[];renderBukti();
       refreshClear();
-      document.getElementById('outOverlay').classList.add('show');
+      document.getElementById('outOverlay').classList.add('show');dorongState();
     }
     function tutupOut(){document.getElementById('outOverlay').classList.remove('show');}
     function simpanOut(){
@@ -1920,7 +2073,7 @@
       document.getElementById('etKet').value=t.keterangan||'';
       renderEditItems();
       refreshClear();
-      document.getElementById('editTrxOverlay').classList.add('show');
+      document.getElementById('editTrxOverlay').classList.add('show');dorongState();
     }
     function tutupEditTrx(){document.getElementById('editTrxOverlay').classList.remove('show');}
     function maxQtyEdit(it){
@@ -2037,7 +2190,7 @@
       document.getElementById('lbPrev').style.display=multi?'block':'none';
       document.getElementById('lbNext').style.display=multi?'block':'none';
       lbReset();
-      document.getElementById('lightbox').classList.add('show');
+      document.getElementById('lightbox').classList.add('show');dorongState();
     }
     function closeLB(){document.getElementById('lightbox').classList.remove('show');}
     function lbGeser(d){
@@ -2149,7 +2302,7 @@
       if(DATA.logoUrl){lp.innerHTML='<img src="'+DATA.logoUrl+'">';document.getElementById('setLogoRm').style.display='block';}
       else{lp.textContent='🏪';document.getElementById('setLogoRm').style.display='none';}
       refreshClear();
-      document.getElementById('setOverlay').classList.add('show');
+      document.getElementById('setOverlay').classList.add('show');dorongState();
     }
     function tutupSettings(){document.getElementById('setOverlay').classList.remove('show');}
     function pilihLogo(e){
@@ -2297,8 +2450,86 @@
         var b=document.getElementById('btnInstall');if(b)b.style.display='none';});
     }
 
+    // ===== Tentang / Legal =====
+    var APP_VERSI='1.7.0';
+    function bukaAbout(){
+      document.getElementById('abVersi').textContent=APP_VERSI;
+      document.getElementById('abNama').textContent=DATA.namaToko||'Kasir Toko';
+      var mode=API_URL?'PWA / GitHub Pages':'Google Apps Script';
+      var dipasang=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone;
+      document.getElementById('abMode').textContent=mode+(dipasang?' • terpasang':'');
+      document.getElementById('abNet').textContent=Sync.isOffline()?'Offline':'Online';
+      document.getElementById('abQueue').textContent=Sync.pending()+' perubahan';
+      var ico=document.querySelector('#aboutOverlay .ab-ico');
+      if(ico)ico.innerHTML=DATA.logoUrl?('<img src="'+DATA.logoUrl+'">'):'🏪';
+      abTab('info',document.getElementById('abTabs').children[0]);
+      document.getElementById('aboutOverlay').classList.add('show');dorongState();
+    }
+    function tutupAbout(){document.getElementById('aboutOverlay').classList.remove('show');}
+    function abTab(k,el){
+      var c=document.getElementById('abTabs').children;
+      for(var i=0;i<c.length;i++)c[i].classList.remove('active');
+      if(el)el.classList.add('active');
+      document.getElementById('abInfo').classList.toggle('hidden',k!=='info');
+      document.getElementById('abSK').classList.toggle('hidden',k!=='sk');
+      document.getElementById('abPrivasi').classList.toggle('hidden',k!=='privasi');
+    }
+    function bersihkanCacheLokal(){
+      var n=Sync.pending();
+      var pesan=n>0
+        ? 'Ada '+n+' perubahan yang BELUM tersinkron dan akan hilang. Lanjutkan?'
+        : 'Hapus data yang tersimpan di HP ini? Data di Google Sheets tetap aman.';
+      if(!confirm(pesan))return;
+      try{['kasir_barang','kasir_laporan','kasir_hutang','kasir_queue','kasir_meta'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+      toast('Data lokal dibersihkan ✓');
+      setTimeout(function(){location.reload();},700);
+    }
+
+    // ===== Tombol Back ponsel: kembali ke tampilan sebelumnya, bukan langsung keluar =====
+    var MODAL_IDS=['overlay','scanOverlay','hpOverlay','payOverlay','outOverlay','editTrxOverlay','setOverlay','receiptOverlay','aboutOverlay'];
+    function modalTerbuka(){
+      for(var i=MODAL_IDS.length-1;i>=0;i--){
+        var el=document.getElementById(MODAL_IDS[i]);
+        if(el&&el.classList.contains('show'))return MODAL_IDS[i];
+      }
+      return null;
+    }
+    function tutupModalById(id){
+      if(id==='scanOverlay'){closeScan();return;}
+      var el=document.getElementById(id);if(el)el.classList.remove('show');
+    }
+    function dorongState(){try{history.pushState({app:1},'');}catch(e){}}
+    var siapKeluar=false, riwayatTab=[];
+    window.addEventListener('popstate',function(){
+      // 1) tutup lightbox
+      var lb=document.getElementById('lightbox');
+      if(lb&&lb.classList.contains('show')){closeLB();dorongState();return;}
+      // 2) tutup modal teratas
+      var m=modalTerbuka();
+      if(m){tutupModalById(m);dorongState();return;}
+      // 3) tutup panel keranjang yang terbuka (HP)
+      var cp=document.getElementById('cartPanel');
+      if(cp&&cp.classList.contains('open')&&window.innerWidth<=840){cp.classList.remove('open');dorongState();return;}
+      // 4) kembali ke tab sebelumnya
+      if(riwayatTab.length){
+        var prev=riwayatTab.pop();
+        showTab(prev,true);dorongState();return;
+      }
+      // 5) di tab Kasir & tidak ada apa-apa: minta konfirmasi keluar
+      if(TAB!=='kasir'){riwayatTab=[];showTab('kasir',true);dorongState();return;}
+      if(!siapKeluar){
+        siapKeluar=true;toast('Tekan sekali lagi untuk keluar');
+        dorongState();
+        setTimeout(function(){siapKeluar=false;},2000);
+        return;
+      }
+      // biarkan keluar
+    });
+
     // ===== Init =====
     makeClearable();
+    try{history.replaceState({app:1},'');}catch(e){}
+    dorongState();
     Sync.setOnSync(hydrateFromCache);
     hydrateFromCache();
     Sync.bar();

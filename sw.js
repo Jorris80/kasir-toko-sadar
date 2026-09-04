@@ -1,5 +1,5 @@
 /* Service Worker — Kasir Toko (untuk hosting statis: GitHub Pages / Cloudflare Pages) */
-const CACHE = 'kasir-toko-v5';
+const CACHE = 'kasir-toko-v6';
 
 const SHELL = [
   './',
